@@ -14,7 +14,7 @@ LABEL org.opencontainers.image.title="FileBrowser Quantum" \
 RUN set -xe; \
     \
     pkg update; \
-    pkg install -U filebrowser-quantum; \
+    pkg install filebrowser-quantum; \
     \
     if [ -z "${NO_PKGCLEAN}" ]; then \
         pkg clean -a; \
