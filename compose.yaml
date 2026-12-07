@@ -14,7 +14,7 @@ services:
       UMASK: "0022"
 x-daemonless:
   title: FileBrowser Quantum
-  description: FileBrowser Quantum provides an easy way to access and manage your files from the web. It has has a modern responsive interface that has many advanced features to manage users, access, sharing, and file preview and editing.
+  description: FileBrowser Quantum provides an easy way to access and manage your files from the web. It has a modern responsive interface that has many advanced features to manage users, access, sharing, and file preview and editing.
   category: Storage & Backup
   upstream_url: https://github.com/gtsteffaniak/filebrowser
   web_url: https://filebrowserquantum.com
