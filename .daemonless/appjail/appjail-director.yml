@@ -1,0 +1,23 @@
+options:
+  - virtualnet: ':<random> default'
+  - nat:
+services:
+  filebrowser-quantum:
+    options:
+      - container: 'args:--pull'
+      - expose: !ENV '${WEB_PORT}:3080 proto:tcp'
+    oci:
+      user: root
+      environment:
+        - PUID: !ENV '${PUID}'
+        - PGID: !ENV '${PGID}'
+        - UMASK: !ENV '${UMASK}'
+        - FILEBROWSER_ADMIN_PASSWORD: !ENV '${FILEBROWSER_ADMIN_PASSWORD}'
+    volumes:
+      - files: /usr/local/www/filebrowser-quantum
+      - db: /var/db/filebrowser-quantum
+volumes:
+  files:
+    device: !ENV '${FILES_DATA}'
+  db:
+    device: !ENV '${DB_DATA}'

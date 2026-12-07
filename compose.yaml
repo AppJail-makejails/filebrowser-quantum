@@ -1,0 +1,45 @@
+services:
+  filebrowser-quantum:
+    image: ghcr.io/appjail-makejails/filebrowser-quantum:15.1
+    restart: unless-stopped
+    ports:
+      - 3080:3080/tcp
+    volumes:
+      - /containers/filebrowser-quantum/usr_local_www_filebrowser-quantum:/usr/local/www/filebrowser-quantum
+      - /containers/filebrowser-quantum/var_db_filebrowser-quantum:/var/db/filebrowser-quantum
+    environment:
+      FILEBROWSER_ADMIN_PASSWORD: ""
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: FileBrowser Quantum
+  description: FileBrowser Quantum provides an easy way to access and manage your files from the web. It has has a modern responsive interface that has many advanced features to manage users, access, sharing, and file preview and editing.
+  category: Storage & Backup
+  upstream_url: https://github.com/gtsteffaniak/filebrowser
+  web_url: https://filebrowserquantum.com
+  appjail: true
+  docs:
+    ports:
+      "3080": Web UI
+    volumes:
+      /usr/local/www/filebrowser-quantum:
+        desc: Files shown in the browser
+        level: primary
+      /var/db/filebrowser-quantum:
+        desc: Database and cache
+        level: primary
+    env:
+      FILEBROWSER_ADMIN_PASSWORD:
+        desc: Password for the admin user (generated if left empty)
+        type: secret
+        level: primary
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
