@@ -28,4 +28,6 @@ RUN chmod +x /entrypoint.sh
 
 VOLUME ["/usr/local/www/filebrowser-quantum", "/var/db/filebrowser-quantum"]
 
+EXPOSE 3080
+
 ENTRYPOINT ["/entrypoint.sh"]
