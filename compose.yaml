@@ -31,7 +31,7 @@ x-daemonless:
         level: primary
     env:
       FILEBROWSER_ADMIN_PASSWORD:
-        desc: Password for the admin user (generated if left empty)
+        desc: Password for the admin user
         type: secret
         level: primary
       PGID:
