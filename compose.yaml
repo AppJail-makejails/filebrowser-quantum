@@ -1,6 +1,6 @@
 services:
   filebrowser-quantum:
-    image: ghcr.io/appjail-makejails/filebrowser-quantum:15.1
+    image: ghcr.io/appjail-makejails/filebrowser-quantum:15.2
     restart: unless-stopped
     ports:
       - 3080:3080/tcp
